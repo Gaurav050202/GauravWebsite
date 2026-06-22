@@ -1,0 +1,221 @@
+/* 
+ * DevArchitect Style Sheets
+ * Pure CSS file for smooth animations, custom scrollbars, and glassmorphic card effects.
+ * Well-documented for easy customization.
+ */
+
+/* Import Google Fonts directly */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+/* Base Styles & Theme-Variables Mapping */
+:root {
+    --primary-color: #512bd4;
+    --primary-light: #c9beff;
+    --secondary-color: #d404a6;
+    --secondary-light: #ffaedd;
+    --background-dark: #131313;
+    --surface-light: #f5f5f5;
+    --card-bg-dark: rgba(255, 255, 255, 0.03);
+    --card-border-dark: rgba(255, 255, 255, 0.08);
+}
+
+/* Custom Smooth Scrolling with scroll padding for sticky navigation */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* Matches h-20 (80px) nav bar height */
+}
+
+/* Base Body Styles */
+body {
+    background-color: var(--background-dark);
+    color: #e5e2e1;
+    overflow-x: hidden;
+}
+
+/* Selection Highlights */
+::selection {
+    background: var(--primary-color);
+    color: #ffffff;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0e0e0e;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #333333;
+    border-radius: 5px;
+    border: 2px solid #0e0e0e;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+/* Glassmorphism Styles */
+.glass-card {
+    background: var(--card-bg-dark);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--card-border-dark);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.16);
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Sophisticated Typography Gradients */
+.gradient-text {
+    background: linear-gradient(135deg, var(--primary-light) 0%, var(--secondary-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Hover Accent Borders */
+.hover-glow {
+    position: relative;
+    overflow: hidden;
+}
+
+.hover-glow::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    transition: opacity 0.5s;
+    opacity: 0;
+}
+
+.hover-glow:hover::after {
+    opacity: 1;
+}
+
+/* Animations & Transitions */
+
+/* Scroll Reveal Base State */
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+/* Activated Scroll Reveal State */
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered Delay Classes */
+.delay-100 { transition-delay: 100s; }
+.delay-200 { transition-delay: 0.2s; }
+.delay-300 { transition-delay: 0.4s; }
+.delay-400 { transition-delay: 0.6s; }
+
+/* Micro Interaction Effects */
+.btn-magnetic {
+    transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Decorative background glow animations */
+.bg-glow-orb {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    z-index: 0;
+    pointer-events: none;
+    animation: float 20s infinite alternate ease-in-out;
+}
+
+.bg-glow-orb-primary {
+    background: var(--primary-color);
+    top: 15%;
+    left: 10%;
+}
+
+.bg-glow-orb-secondary {
+    background: var(--secondary-color);
+    bottom: 20%;
+    right: 5%;
+    animation-delay: -10s;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    100% {
+        transform: translate(60px, 40px) scale(1.15);
+    }
+}
+
+/* Progress-pulse animation to replicate design requirements */
+.progress-pulse {
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-pulse::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    animation: pulse-glow 2.5s infinite;
+}
+
+@keyframes pulse-glow {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Interactive Project Tag animations */
+.tech-tag {
+    transition: all 0.2s ease-in-out;
+}
+
+.tech-tag:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+    transform: scale(1.05);
+}
+
+/* Smooth Form Focus */
+.form-input-focus:focus {
+    box-shadow: 0 0 0 3px rgba(81, 43, 212, 0.2);
+}
+
+/* CSS for mobile sidebar overlay */
+#drawer-overlay {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+#drawer-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}

@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Gaurav Adsule | Software Engineer Portfolio</title>
+    
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <link rel="stylesheet" href="/style.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "background": "#131313",
+                        "surface-container-lowest": "#0e0e0e",
+                        "inverse-surface": "#e5e2e1",
+                        "secondary-fixed-dim": "#ffaedd",
+                        "on-primary-container": "#c7bcff",
+                        "on-error-container": "#ffdad6",
+                        "secondary": "#ffaedd",
+                        "on-tertiary-fixed": "#370e00",
+                        "secondary-container": "#d404a6",
+                        "inverse-primary": "#5f3de2",
+                        "surface-variant": "#353534",
+                        "on-tertiary": "#591d00",
+                        "on-secondary": "#60004a",
+                        "surface-container-highest": "#353534",
+                        "tertiary-fixed-dim": "#ffb598",
+                        "surface": "#131313",
+                        "outline": "#938ea1",
+                        "tertiary": "#ffb598",
+                        "on-background": "#e5e2e1",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#ffb293",
+                        "surface-light": "#F5F5F5",
+                        "outline-variant": "#484555",
+                        "surface-container-high": "#2a2a2a",
+                        "surface-container": "#201f1f",
+                        "primary-container": "#512bd4",
+                        "surface-tint": "#c9beff",
+                        "primary": "#c9beff",
+                        "tertiary-container": "#8f3300",
+                        "primary-fixed-dim": "#c9beff",
+                        "on-surface": "#e5e2e1",
+                        "secondary-fixed": "#ffd8eb",
+                        "on-surface-variant": "#c9c4d8",
+                        "on-secondary-fixed-variant": "#88006a",
+                        "surface-bright": "#393939",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "surface-dim": "#131313",
+                        "on-secondary-fixed": "#3b002d",
+                        "on-secondary-container": "#fff6f8",
+                        "slate-gray": "#334155",
+                        "on-primary-fixed-variant": "#4618ca",
+                        "border-subtle": "rgba(255, 255, 255, 0.08)",
+                        "on-primary": "#30009b",
+                        "surface-container-low": "#1c1b1b",
+                        "on-tertiary-fixed-variant": "#7e2c00",
+                        "tertiary-fixed": "#ffdbce",
+                        "on-primary-fixed": "#1b0063",
+                        "inverse-on-surface": "#313030",
+                        "primary-fixed": "#e6deff"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1.0rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "gutter": "24px",
+                        "section-gap": "120px",
+                        "margin-mobile": "20px",
+                        "base": "8px",
+                        "container-max": "1200px"
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"],
+                        "body-md": ["Inter", "sans-serif"],
+                        "label-mono": ["JetBrains Mono", "monospace"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-body-md text-on-surface bg-background overflow-x-hidden">
+
+    <nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-border-subtle transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex justify-between items-center h-20 px-6 sm:px-8">
+            <a href="#hero" class="flex items-center gap-3 cursor-pointer active:scale-95 transition-transform">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary-container to-secondary-container flex items-center justify-center font-bold text-white shadow-lg shadow-primary-container/20">
+                    GA
+                </div>
+                <span class="font-display text-xl font-extrabold text-primary tracking-tighter">Gaurav Adsule</span>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8">
+                <a class="text-primary font-bold border-b-2 border-primary pb-1 transition-colors duration-200" href="#hero">Home</a>
+                <a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#about">About</a>
+                <a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#experience">Journey</a>
+                <a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#projects">Work</a>
+                <a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#skills">Skills</a>
+                <a class="text-on-surface-variant font-medium hover:text-primary transition-colors duration-200" href="#contact">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="#contact" class="hidden sm:inline-flex px-5 py-2 bg-primary-container hover:bg-opacity-95 text-white font-bold text-sm rounded-lg shadow-md hover:shadow-primary-container/20 transition-all active:scale-95">
+                    Let's Talk
+                </a>
+                <button class="md:hidden text-primary p-2 focus:outline-none" id="menu-toggle">
+                    <span class="material-symbols-outlined text-3xl">menu</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm transition-opacity duration-300 pointer-events-none" id="drawer-overlay"></div>
+
+    <div class="fixed right-0 top-0 h-full w-80 z-[60] bg-surface-container shadow-2xl flex flex-col py-8 translate-x-full transition-transform duration-300" id="mobile-drawer">
+        <div class="px-8 mb-8 flex justify-between items-center">
+            <span class="font-display text-xl font-extrabold text-primary">Navigation</span>
+            <button class="text-on-surface-variant p-2 hover:text-primary transition-colors focus:outline-none" id="close-drawer">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+        </div>
+        <nav class="flex flex-col gap-2">
+            <a class="mx-4 rounded-xl py-4 px-6 flex items-center gap-4 text-on-surface-variant font-medium hover:bg-surface-variant transition-all" href="#hero">
+                <span class="material-symbols-outlined">home</span> Home
+            </a>
+            <a class="mx-4 rounded-xl py-4 px-6 flex items-center gap-4 text-on-surface-variant font-medium hover:bg-surface-variant transition-all" href="#about">
+                <span class="material-symbols-outlined">person</span> About
+            </a>
+            <a class="mx-4 rounded-xl py-4 px-6 flex items-center gap-4 text-on-surface-variant font-medium hover:bg-surface-variant transition-all" href="#experience">
+                <span class="material-symbols-outlined">reorder</span> Journey
+            </a>
+            <a class="mx-4 rounded-xl py-4 px-6 flex items-center gap-4 text-on-surface-variant font-medium hover:bg-surface-variant transition-all" href="#projects">
+                <span class="material-symbols-outlined">architecture</span> Featured Work
+            </a>
+            <a class="mx-4 rounded-xl py-4 px-6 flex items-center gap-4 text-on-surface-variant font-medium hover:bg-surface-variant transition-all" href="#skills">
+                <span class="material-symbols-outlined">code</span> Technical Skills
+            </a>
+            <a class="mx-4 rounded-xl py-4 px-6 flex items-center gap-4 text-on-surface-variant font-medium hover:bg-surface-variant transition-all" href="#contact">
+                <span class="material-symbols-outlined">mail</span> Contact Me
+            </a>
+        </nav>
+    </div>
+
+    <main>
+        
+        <section class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-background" id="hero">
+            <div class="bg-glow-orb bg-glow-orb-primary"></div>
+            <div class="bg-glow-orb bg-glow-orb-secondary"></div>
+            
+            <div class="max-w-7xl mx-auto px-6 sm:px-8 w-full relative z-10 grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+                
+                <div class="md:col-span-7 space-y-8 reveal active">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/5 text-primary text-xs tracking-widest font-bold uppercase">
+                        <span class="w-2.5 h-2.5 rounded-full bg-primary animate-pulse"></span>
+                        Software Engineer
+                    </div>
+                    
+                    <h1 class="font-display text-4xl sm:text-6xl font-extrabold tracking-tight leading-none text-white">
+                        Building Modern <br><span id="typewriter-text" class="gradient-text">Full-Stack</span> Systems.
+                    </h1>
+                    
+                    <p class="font-body-md text-lg text-on-surface-variant max-w-xl leading-relaxed">
+                        I engineer reliable backend Web APIs with C#, ASP.NET, and SQL Server, seamlessly connected to fast, interactive frontends powered by Angular and modern JavaScript.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <a class="px-8 py-4 bg-primary-container hover:bg-primary-container/90 text-white font-bold rounded-xl shadow-lg shadow-primary-container/20 transition-all active:scale-95 flex items-center gap-2" href="#projects">
+                            View My Work <span class="material-symbols-outlined">arrow_forward</span>
+                        </a>
+                        <a class="px-8 py-4 border border-border-subtle hover:bg-white/5 text-white font-bold rounded-xl transition-all active:scale-95 flex items-center gap-2" href="#contact">
+                            Let's Connect <span class="material-symbols-outlined">chat</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="hidden md:block md:col-span-5 relative reveal">
+                    <div class="glass-card rounded-2xl flex flex-col p-6 border border-border-subtle relative overflow-hidden group">
+                        
+                        <div class="flex items-center justify-between border-b border-border-subtle pb-4 mb-4">
+                            <div class="flex gap-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500/80"></span>
+                            </div>
+                            <span class="font-label-mono text-xs text-on-surface-variant">bash • stack_check.sh</span>
+                        </div>
+                        
+                        <div class="space-y-3 font-label-mono text-sm text-primary">
+                            <p class="text-on-surface-variant"># Initializing core stack...</p>
+                            <p><span class="text-secondary">$</span> dotnet --version</p>
+                            <p class="text-on-surface-variant">8.0.204</p>
+                            <p><span class="text-secondary">$</span> ng version</p>
+                            <p class="text-on-surface-variant">Angular CLI: 17.x.x</p>
+                            <p><span class="text-secondary">$</span> sqlcmd -S localhost -Q "SELECT @@VERSION"</p>
+                            <p class="text-green-400">✔ Microsoft SQL Server connected & optimized</p>
+                        </div>
+                        
+                        <div class="mt-8 p-4 bg-white/[0.02] border border-white/5 rounded-xl border-l-4 border-l-primary flex flex-col gap-1">
+                            <p class="font-label-mono text-xs text-primary font-bold tracking-wider uppercase mb-1">Developer DNA</p>
+                            <p class="text-sm font-semibold text-white">Web APIs • Angular SPAs • Relational Databases</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+       <section class="bg-surface-light text-inverse-on-surface py-28 relative overflow-hidden" id="about">
+    <div class="max-w-7xl mx-auto px-6 sm:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-16 items-center">
+            
+            <div class="md:col-span-5 reveal flex justify-center items-center h-full min-h-[400px]">
+                <div class="relative w-full max-w-sm aspect-square flex justify-center items-center">
+                    
+                    <div class="absolute inset-4 border-2 border-primary-container/20 rounded-full animate-[spin_12s_linear_infinite] border-t-primary-container shadow-lg"></div>
+                    
+                    <div class="absolute inset-12 border-2 border-secondary/20 rounded-full animate-[spin_8s_linear_infinite_reverse] border-b-secondary shadow-lg"></div>
+                    
+                    <div class="absolute inset-0 flex items-center justify-center animate-[bounce_4s_ease-in-out_infinite]">
+                        <div class="w-32 h-32 bg-gradient-to-tr from-primary-container to-secondary-container rounded-3xl rotate-45 shadow-[0_0_50px_rgba(81,43,212,0.4)] flex items-center justify-center border border-white/20 backdrop-blur-md">
+                            <span class="material-symbols-outlined text-white text-6xl -rotate-45">terminal</span>
+                        </div>
+                    </div>
+
+                    <div class="absolute top-4 left-1/2 w-4 h-4 bg-primary rounded-full shadow-[0_0_15px_rgba(201,190,255,1)] animate-pulse -translate-x-1/2"></div>
+                    <div class="absolute bottom-12 right-12 w-3 h-3 bg-secondary rounded-full shadow-[0_0_15px_rgba(255,174,221,1)] animate-pulse"></div>
+                    <div class="absolute top-1/2 left-4 w-2 h-2 bg-primary-container rounded-full shadow-[0_0_10px_rgba(81,43,212,1)] animate-pulse -translate-y-1/2"></div>
+                </div>
+            </div>
+            
+            <div class="md:col-span-7 space-y-6 reveal">
+                <h2 class="font-display text-4xl font-extrabold text-slate-gray tracking-tight leading-tight">
+                    Translating ideas into <span class="text-primary-container">Performant Applications</span>.
+                </h2>
+                
+                <p class="font-body-md text-lg text-slate-gray/80 leading-relaxed">
+                    I am Gaurav, a passionate Software Engineer with over a year of hands-on experience building full-stack web applications. My foundation is rooted in creating robust, secure RESTful Web APIs using C# and ASP.NET, backed by optimized SQL Server databases.
+                </p>
+                
+                <p class="font-body-md text-slate-gray/70">
+                    On the frontend, I leverage Angular and modern JavaScript to craft intuitive, dynamic user interfaces. I thrive on solving complex logic problems and ensuring that my data pipelines are as efficient as the UI is engaging.
+                </p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 pt-4">
+                    <div class="p-4 bg-white rounded-xl shadow-sm border border-gray-100 flex flex-col items-center text-center hover:shadow-md hover:-translate-y-1 transition-all">
+                        <span class="material-symbols-outlined text-primary-container text-3xl mb-2">api</span>
+                        <span class="font-bold text-slate-gray text-sm">ASP.NET Web API</span>
+                    </div>
+                    <div class="p-4 bg-white rounded-xl shadow-sm border border-gray-100 flex flex-col items-center text-center hover:shadow-md hover:-translate-y-1 transition-all">
+                        <span class="material-symbols-outlined text-primary-container text-3xl mb-2">javascript</span>
+                        <span class="font-bold text-slate-gray text-sm">Angular & JS</span>
+                    </div>
+                    <div class="p-4 bg-white rounded-xl shadow-sm border border-gray-100 flex flex-col items-center text-center hover:shadow-md hover:-translate-y-1 transition-all">
+                        <span class="material-symbols-outlined text-primary-container text-3xl mb-2">storage</span>
+                        <span class="font-bold text-slate-gray text-sm">SQL Server</span>
+                    </div>
+                    <div class="p-4 bg-white rounded-xl shadow-sm border border-gray-100 flex flex-col items-center text-center hover:shadow-md hover:-translate-y-1 transition-all">
+                        <span class="material-symbols-outlined text-primary-container text-3xl mb-2">terminal</span>
+                        <span class="font-bold text-slate-gray text-sm">C# Development</span>
+                    </div>
+                    <div class="p-4 bg-white rounded-xl shadow-sm border border-gray-100 flex flex-col items-center text-center hover:shadow-md hover:-translate-y-1 transition-all">
+                        <span class="material-symbols-outlined text-primary-container text-3xl mb-2">sync_alt</span>
+                        <span class="font-bold text-slate-gray text-sm">Real-Time Systems</span>
+                    </div>
+                    <div class="p-4 bg-white rounded-xl shadow-sm border border-gray-100 flex flex-col items-center text-center hover:shadow-md hover:-translate-y-1 transition-all">
+                        <span class="material-symbols-outlined text-primary-container text-3xl mb-2">architecture</span>
+                        <span class="font-bold text-slate-gray text-sm">Clean Code</span>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+        <section class="bg-background py-28 border-t border-border-subtle" id="experience">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8">
+                
+                <div class="text-center mb-20 reveal">
+                    <h2 class="font-display text-4xl font-extrabold text-white mb-4">Professional <span class="gradient-text">Journey</span></h2>
+                    <p class="text-on-surface-variant max-w-2xl mx-auto text-base">
+                        My evolving path as a developer, highlighting my professional impact and core engineering responsibilities.
+                    </p>
+                </div>
+
+                <div class="relative max-w-4xl mx-auto">
+                    <div class="absolute left-0 md:left-1/2 top-0 bottom-0 w-px bg-white/10 -translate-x-1/2"></div>
+                    
+                    <div class="relative mb-16 reveal">
+                        <div class="absolute left-0 md:left-1/2 top-0 w-4.5 h-4.5 bg-primary rounded-full -translate-x-1/2 shadow-[0_0_15px_rgba(81,43,212,0.8)] z-10"></div>
+                        <div class="ml-8 md:ml-0 md:w-[calc(50%-48px)] glass-card p-6 md:p-8 rounded-2xl md:mr-auto hover-glow">
+                            <span class="text-primary font-label-mono text-sm font-semibold tracking-wider mb-2 block">PRESENT</span>
+                            <h3 class="font-display text-2xl font-bold text-white mb-1">Software Engineer</h3>
+                            <p class="text-secondary font-semibold text-sm mb-4">Full-Stack Development</p>
+                            <ul class="text-on-surface-variant text-sm space-y-3 list-disc list-inside">
+                                <li>Designing and implementing scalable Web APIs utilizing C# and ASP.NET Core framework.</li>
+                                <li>Architecting relational database schemas and writing optimized stored procedures in SQL Server.</li>
+                                <li>Integrating RESTful endpoints with modern Angular frontends, ensuring strict type-safety and high performance.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="relative mb-16 reveal">
+                        <div class="absolute left-0 md:left-1/2 top-0 w-4.5 h-4.5 bg-secondary rounded-full -translate-x-1/2 shadow-[0_0_15px_rgba(212,4,166,0.6)] z-10"></div>
+                        <div class="ml-8 md:ml-0 md:w-[calc(50%-48px)] glass-card p-6 md:p-8 rounded-2xl md:ml-auto hover-glow">
+                            <span class="text-secondary font-label-mono text-sm font-semibold tracking-wider mb-2 block">EARLY CAREER</span>
+                            <h3 class="font-display text-2xl font-bold text-white mb-1">Junior Developer / Trainee</h3>
+                            <p class="text-primary font-semibold text-sm mb-4">Foundational Engineering</p>
+                            <ul class="text-on-surface-variant text-sm space-y-3 list-disc list-inside">
+                                <li>Developed dynamic, responsive web interfaces using HTML, CSS, and core JavaScript.</li>
+                                <li>Assisted in legacy code maintenance and bug fixes for ASP.NET Web Forms applications.</li>
+                                <li>Gained foundational experience in database normalization and querying data securely.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-surface-light text-inverse-on-surface py-28" id="projects">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8">
+                
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-8 mb-16 reveal">
+                    <div>
+                        <h2 class="font-display text-4xl font-extrabold text-slate-gray mb-4">Featured <span class="text-primary-container">Projects</span></h2>
+                        <p class="text-slate-gray/60 max-w-xl">
+                            A showcase of technical implementations ranging from complex backend financial models to next-generation interactive Angular platforms.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-3 mb-10 reveal">
+                    <button class="project-filter-btn px-6 py-2.5 rounded-full text-sm font-bold bg-primary-container text-white shadow-md transition-all active:scale-95" data-filter="all">All Projects</button>
+                    <button class="project-filter-btn px-6 py-2.5 rounded-full text-sm font-bold bg-gray-100 text-slate-gray transition-all active:scale-95 hover:bg-gray-200" data-filter="backend">Backend APIs</button>
+                    <button class="project-filter-btn px-6 py-2.5 rounded-full text-sm font-bold bg-gray-100 text-slate-gray transition-all active:scale-95 hover:bg-gray-200" data-filter="frontend">Angular SPA</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <div class="project-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group reveal" data-category="backend">
+                        <div class="relative overflow-hidden aspect-video">
+                            <div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-750" 
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC6Y0wNFy-Ul8blUQBuHOlTjVtq056V5EEQfTaNCUIYOWYaKm_yfYl6gk5iwLIhwIDm6u9Gm6pcq-fs22cHZPMB0FBs04KU7XtVPewVMYWHTtMHy2T1O0scs6IHMxoKc-cdIfzVaTX0nKejeGzOBQtt1A-caSUBS92aGCoqsd4-8GQoobQh9eH-0DhqtZ-QEH2UOj5LqZfBefaUHbNE2lFKWw2DTLLfD0ZFHrCVILX7DDxs5ub8A77IzxP5DkmDxsWKgJlfC14jmDM')">
+                            </div>
+                            <div class="absolute inset-0 bg-primary-container/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex gap-2 mb-4">
+                                <span class="px-3 py-1 bg-surface-light text-slate-gray text-xs tracking-wider font-semibold rounded-full uppercase">C# / WebAPI</span>
+                                <span class="px-3 py-1 bg-surface-light text-slate-gray text-xs tracking-wider font-semibold rounded-full uppercase">SQL Server</span>
+                            </div>
+                            <h3 class="font-display text-2xl font-bold text-slate-gray mb-2">Real-Time Banking API</h3>
+                            <p class="text-slate-gray/70 mb-6 text-sm leading-relaxed">
+                                A highly secure, real-time transactional backend system mimicking core banking operations. Engineered to process concurrent transactions safely with heavy reliance on optimized SQL server queries.
+                            </p>
+                            <div class="flex gap-4">
+                                <a href="#contact" class="flex-1 py-3 bg-primary-container hover:bg-opacity-95 text-white rounded-lg font-bold text-sm text-center flex items-center justify-center gap-2">
+                                    Discuss Details <span class="material-symbols-outlined text-sm">open_in_new</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group reveal" data-category="frontend">
+                        <div class="relative overflow-hidden aspect-video">
+                            <div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-750" 
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAQMt9QK0DpsRWoJ3CmIGSfqH915HxbtsSKRux0eMcHbiflJeft6HCnXjThpe1VglSjfcsIKeBx3cV7V__xCksdjs4shdJiWAUNUR7IN3594hdeJnihnUv-eGnu9hDdUTxWpPhHXE6-SycP1NiO31ZGDi0nHBps5rLYpFV5gwLMlTbMGdH6QRUfEbzYhrVvvmd3UYFLG1KuGaKCR0T3ORTRXH2XUNSm1UYbCscjznwtbYOZBjwmWWVTsmH45KjMl98syWXw0PRxq8I')">
+                            </div>
+                            <div class="absolute inset-0 bg-primary-container/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex gap-2 mb-4">
+                                <span class="px-3 py-1 bg-surface-light text-slate-gray text-xs tracking-wider font-semibold rounded-full uppercase">Angular</span>
+                                <span class="px-3 py-1 bg-surface-light text-slate-gray text-xs tracking-wider font-semibold rounded-full uppercase">JavaScript</span>
+                            </div>
+                            <h3 class="font-display text-2xl font-bold text-slate-gray mb-2">Business Analytics Dashboard</h3>
+                            <p class="text-slate-gray/70 mb-6 text-sm leading-relaxed">
+    A powerful Business Analytics Dashboard built with Angular, featuring interactive data visualization, real-time insights, KPI tracking, and dynamic reporting. Includes responsive charts, sales analytics, user metrics, exportable reports, and a modern dashboard experience for data-driven decision making.
+</p>
+                            <div class="flex gap-4">
+                                <a href="#contact" class="flex-1 py-3 bg-primary-container hover:bg-opacity-95 text-white rounded-lg font-bold text-sm text-center flex items-center justify-center gap-2">
+                                    Discuss Details <span class="material-symbols-outlined text-sm">open_in_new</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all group reveal" data-category="backend">
+                        <div class="relative overflow-hidden aspect-video">
+                            <div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-750" 
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCGZSTGmdoyKcFmbmkhz-XtoaulCCLFfJJJjguHWTfqsDzjD8F0UYGVRig7A1wfMERrOuCoDDSAhfhfnK29Lm4JvC6XpQ5b3egfJ-ZffR-Ha6J4u7YbcuxD9IRnfLvuQ8A3jNo-y4ANxitzrL83vUfOkoRySmU_7cgkzqKxQBMI8iSp47afD1h4HBLQUTtKzOdyQVhbyLaMka33diQyEjpvZKIE1Iq0_2c9hVxqki15A3lDF2tBBEacyctRKqGwf73nNBmrzWt0jCE')">
+                            </div>
+                            <div class="absolute inset-0 bg-primary-container/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        </div>
+                        <div class="p-6">
+                            <div class="flex gap-2 mb-4">
+                                <span class="px-3 py-1 bg-surface-light text-slate-gray text-xs tracking-wider font-semibold rounded-full uppercase">ASP.NET Core</span>
+                                <span class="px-3 py-1 bg-surface-light text-slate-gray text-xs tracking-wider font-semibold rounded-full uppercase">Microservices</span>
+                            </div>
+                            <h3 class="font-display text-2xl font-bold text-slate-gray mb-2">Scalable E-Commerce Backend</h3>
+                            <p class="text-slate-gray/70 mb-6 text-sm leading-relaxed">
+                                A distributed backend architecture separating authentication and product catalogs into distinct services. Utilizing SQL Server specifically for strict relational integrity over NoSQL alternatives.
+                            </p>
+                            <div class="flex gap-4">
+                                <a href="#contact" class="flex-1 py-3 bg-primary-container hover:bg-opacity-95 text-white rounded-lg font-bold text-sm text-center flex items-center justify-center gap-2">
+                                    Discuss Details <span class="material-symbols-outlined text-sm">open_in_new</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-background py-28 relative overflow-hidden" id="skills">
+            <div class="bg-glow-orb bg-glow-orb-primary opacity-10"></div>
+            
+            <div class="max-w-7xl mx-auto px-6 sm:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                    
+                    <div class="reveal">
+                        <h2 class="font-display text-4xl font-extrabold text-white mb-6">Technical <span class="gradient-text">Proficiency</span></h2>
+                        <p class="text-on-surface-variant text-base mb-10 leading-relaxed">
+                            My development philosophy bridges strong, reliable backend pipelines with intuitive, responsive interfaces. These metrics reflect my current hands-on focus areas.
+                        </p>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-bold text-white text-sm">Backend Development (C# / ASP.NET Web API)</span>
+                                    <span class="text-primary font-label-mono text-sm">90%</span>
+                                </div>
+                                <div class="h-2 bg-surface-container rounded-full overflow-hidden relative">
+                                    <div class="absolute top-0 left-0 h-full w-0 bg-gradient-to-r from-primary-container to-secondary-container progress-pulse progress-fill transition-all duration-[1.5s] ease-out" data-percentage="90%"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-bold text-white text-sm">Relational Databases (SQL Server / T-SQL)</span>
+                                    <span class="text-primary font-label-mono text-sm">85%</span>
+                                </div>
+                                <div class="h-2 bg-surface-container rounded-full overflow-hidden relative">
+                                    <div class="absolute top-0 left-0 h-full w-0 bg-gradient-to-r from-primary-container to-secondary-container progress-fill transition-all duration-[1.5s] ease-out" data-percentage="85%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-bold text-white text-sm">Frontend Engineering (Angular / JavaScript)</span>
+                                    <span class="text-primary font-label-mono text-sm">80%</span>
+                                </div>
+                                <div class="h-2 bg-surface-container rounded-full overflow-hidden relative">
+                                    <div class="absolute top-0 left-0 h-full w-0 bg-gradient-to-r from-primary-container to-secondary-container progress-fill transition-all duration-[1.5s] ease-out" data-percentage="80%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="font-bold text-white text-sm">Web Fundamentals (HTML5 / CSS3 / Responsive)</span>
+                                    <span class="text-primary font-label-mono text-sm">85%</span>
+                                </div>
+                                <div class="h-2 bg-surface-container rounded-full overflow-hidden relative">
+                                    <div class="absolute top-0 left-0 h-full w-0 bg-gradient-to-r from-primary-container to-secondary-container progress-fill transition-all duration-[1.5s] ease-out" data-percentage="85%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 reveal">
+                        <div class="glass-card p-6 rounded-2xl flex flex-col items-center text-center group hover-glow">
+                            <span class="material-symbols-outlined text-4xl text-primary mb-4 transition-transform duration-300 group-hover:scale-110">api</span>
+                            <h4 class="font-display font-bold text-white mb-2 text-sm">API Architecture</h4>
+                            <p class="text-xs text-on-surface-variant">RESTful & Microservices</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl flex flex-col items-center text-center group hover-glow sm:translate-y-6">
+                            <span class="material-symbols-outlined text-4xl text-secondary mb-4 transition-transform duration-300 group-hover:scale-110">view_quilt</span>
+                            <h4 class="font-display font-bold text-white mb-2 text-sm">Dynamic UI</h4>
+                            <p class="text-xs text-on-surface-variant">Angular State Management</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl flex flex-col items-center text-center group hover-glow">
+                            <span class="material-symbols-outlined text-4xl text-secondary mb-4 transition-transform duration-300 group-hover:scale-110">schema</span>
+                            <h4 class="font-display font-bold text-white mb-2 text-sm">Data Modeling</h4>
+                            <p class="text-xs text-on-surface-variant">SQL Schema Optimization</p>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl flex flex-col items-center text-center group hover-glow sm:translate-y-6">
+                            <span class="material-symbols-outlined text-4xl text-primary mb-4 transition-transform duration-300 group-hover:scale-110">integration_instructions</span>
+                            <h4 class="font-display font-bold text-white mb-2 text-sm">System Integration</h4>
+                            <p class="text-xs text-on-surface-variant">Full-Stack Connectivity</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-surface-light text-inverse-on-surface py-28" id="contact">
+            <div class="max-w-7xl mx-auto px-6 sm:px-8">
+                <div class="max-w-5xl mx-auto bg-white rounded-3xl shadow-xl overflow-hidden flex flex-col md:flex-row reveal">
+                    
+                    <div class="md:w-1/3 bg-primary-container p-12 text-white flex flex-col justify-between relative">
+                        <div class="absolute inset-x-0 bottom-0 top-0 overflow-hidden opacity-10 pointer-events-none">
+                            <div class="absolute -right-20 -bottom-20 w-80 h-80 rounded-full border-4 border-white"></div>
+                        </div>
+                        
+                        <div class="relative z-10">
+                            <h2 class="font-display text-3xl font-extrabold mb-6 text-white leading-tight">Let's build together.</h2>
+                            <p class="text-on-primary-container text-sm leading-relaxed mb-8">
+                                Whether you need a secure Web API, a scalable SQL database, or an interactive Angular frontend—I'm ready to contribute to your next big application.
+                            </p>
+                        </div>
+                        
+                        <div class="space-y-6 relative z-10">
+                            <div class="flex items-center gap-4">
+                                <span class="material-symbols-outlined text-secondary">mail</span>
+                                <span class="text-sm font-semibold select-all">Gauravadsule9@gmail.com</span>
+                            </div>
+                            <div class="flex items-center gap-4">
+                                <span class="material-symbols-outlined text-secondary">location_on</span>
+                                <span class="text-sm font-semibold">Mumbai, Maharashtra, India</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-2/3 p-10 sm:p-12">
+                        <form class="space-y-6" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label class="font-bold text-slate-gray text-sm">Full Name</label>
+                                    <input class="w-full bg-slate-50 border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all sm:text-sm" placeholder="John Doe" type="text" required/>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="font-bold text-slate-gray text-sm">Email Address</label>
+                                    <input class="w-full bg-slate-50 border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all sm:text-sm" placeholder="john@example.com" type="email" required/>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="font-bold text-slate-gray text-sm">Message Content</label>
+                                <textarea class="w-full bg-slate-50 border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all sm:text-sm" placeholder="Briefly describe your project requirements..." rows="4" required></textarea>
+                            </div>
+                            <button class="w-full py-4 bg-primary-container hover:bg-opacity-95 text-white font-bold rounded-lg shadow-lg hover:shadow-primary-container/20 transition-all active:scale-95 flex items-center justify-center gap-2" type="submit">
+                                Send Message <span class="material-symbols-outlined text-sm">send</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <footer class="bg-surface-container-lowest py-16 border-t border-border-subtle">
+        <div class="max-w-7xl mx-auto px-6 sm:px-8 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center font-bold text-white/50 text-sm">
+                    GA
+                </div>
+                <span class="font-display text-lg font-bold text-white">Gaurav Adsule</span>
+            </div>
+            
+            <p class="font-label-caps text-[11px] text-on-surface-variant text-center md:text-left tracking-widest">
+                © 2026 Gaurav Adsule.
+            </p>
+            
+            <div class="flex gap-6 text-sm">
+                <a class="text-on-surface-variant hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Github</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">LinkedIn</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Twitter</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">Resume</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/script.js" defer></script>
+</body>
+</html>
