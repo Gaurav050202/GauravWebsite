@@ -533,27 +533,35 @@
                         </div>
                     </div>
                     
-                    <div class="md:w-2/3 p-10 sm:p-12">
-                        <form class="space-y-6" novalidate>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                                <div class="space-y-2">
-                                    <label class="font-bold text-slate-gray text-sm">Full Name</label>
-                                    <input class="w-full bg-slate-50 border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all sm:text-sm" placeholder="John Doe" type="text" required/>
-                                </div>
-                                <div class="space-y-2">
-                                    <label class="font-bold text-slate-gray text-sm">Email Address</label>
-                                    <input class="w-full bg-slate-50 border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all sm:text-sm" placeholder="john@example.com" type="email" required/>
-                                </div>
-                            </div>
-                            <div class="space-y-2">
-                                <label class="font-bold text-slate-gray text-sm">Message Content</label>
-                                <textarea class="w-full bg-slate-50 border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all sm:text-sm" placeholder="Briefly describe your project requirements..." rows="4" required></textarea>
-                            </div>
-                            <button class="w-full py-4 bg-primary-container hover:bg-opacity-95 text-white font-bold rounded-lg shadow-lg hover:shadow-primary-container/20 transition-all active:scale-95 flex items-center justify-center gap-2" type="submit">
-                                Send Message <span class="material-symbols-outlined text-sm">send</span>
-                            </button>
-                        </form>
-                    </div>
+<div class="md:w-2/3 p-10 sm:p-12">
+    <form name="contact" method="POST" data-netlify="true" class="space-y-6" novalidate>
+        
+        <!-- Required hidden fields for Netlify -->
+        <input type="hidden" name="form-name" value="contact" />
+        <input type="hidden" name="subject" value="Hello Gaurav New Enquiry From Website" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="space-y-2">
+                <label class="font-bold text-slate-gray text-sm">Full Name</label>
+                <!-- Added name="name" -->
+                <input name="name" class="w-full bg-slate-50 border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all sm:text-sm" placeholder="John Doe" type="text" required/>
+            </div>
+            <div class="space-y-2">
+                <label class="font-bold text-slate-gray text-sm">Email Address</label>
+                <!-- Added name="email" -->
+                <input name="email" class="w-full bg-slate-50 border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all sm:text-sm" placeholder="john@example.com" type="email" required/>
+            </div>
+        </div>
+        <div class="space-y-2">
+            <label class="font-bold text-slate-gray text-sm">Message Content</label>
+            <!-- Added name="description" -->
+            <textarea name="description" class="w-full bg-slate-50 border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all sm:text-sm" placeholder="Briefly describe your project requirements..." rows="4" required></textarea>
+        </div>
+        <button class="w-full py-4 bg-primary-container hover:bg-opacity-95 text-white font-bold rounded-lg shadow-lg hover:shadow-primary-container/20 transition-all active:scale-95 flex items-center justify-center gap-2" type="submit">
+            Send Message <span class="material-symbols-outlined text-sm">send</span>
+        </button>
+    </form>
+</div>
                 </div>
             </div>
         </section>
