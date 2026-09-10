@@ -228,8 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
-
-    // -------------------------------------------------------------------------
+// -------------------------------------------------------------------------
     // 8. Contact Form Handling (Validation, Submission & UI Feedback)
     // -------------------------------------------------------------------------
     if (contactForm) {
@@ -275,22 +274,30 @@ document.addEventListener('DOMContentLoaded', () => {
                 <span class="inline-block animate-spin mr-2">✦</span> Sending Message...
             `;
 
-            // Simulate server request delay
-            setTimeout(() => {
-                // Return button state
+            // Pack the form data for Netlify
+            const formData = new FormData(contactForm);
+
+            // ACTUAL NETWORK REQUEST TO NETLIFY
+            fetch("/", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: new URLSearchParams(formData).toString(),
+            })
+            .then(() => {
+                // Success State
                 submitBtn.innerHTML = `
                     <span class="material-symbols-outlined text-sm">check_circle</span> Message Sent Successfully!
                 `;
                 submitBtn.classList.remove('bg-primary-container');
                 submitBtn.classList.add('bg-green-600');
 
-                // Clear input fields
-                nameInput.value = '';
-                emailInput.value = '';
-                messageInput.value = '';
+                // Clear input fields (contactForm.reset() is cleaner)
+                contactForm.reset();
 
                 // Show a modern visual success notification toast
-                showToast('Your message has been delivered. I will reach out soon!');
+                if(typeof showToast === 'function') {
+                    showToast('Your message has been delivered. I will reach out soon!');
+                }
 
                 // Reset button after 4 seconds
                 setTimeout(() => {
@@ -299,8 +306,18 @@ document.addEventListener('DOMContentLoaded', () => {
                     submitBtn.classList.remove('bg-green-600');
                     submitBtn.classList.add('bg-primary-container');
                 }, 4000);
-
-            }, 1500);
+            })
+            .catch((error) => {
+                // Error State
+                console.error('Form submission error:', error);
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+                if(typeof showToast === 'function') {
+                     showToast('Oops! There was a problem submitting your form.');
+                } else {
+                     alert('Oops! There was a problem submitting your form.');
+                }
+            });
         });
     }
 
